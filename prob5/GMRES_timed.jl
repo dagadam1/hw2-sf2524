@@ -41,7 +41,6 @@ function GMRES_timed(A, b, m, gs_func)
         # Least squares
         push!(z_✶, (H[1:(k+1), 1:k]' * H[1:(k+1), 1:k]) \ (H[1:(k+1), 1:k]' * e₁norm_b[1:(k+1)]))
         push!(xₘ, Q[:, 1:k] * z_✶[end])
-
         time_vec[k] = Int(time_ns())-t0
     end
 

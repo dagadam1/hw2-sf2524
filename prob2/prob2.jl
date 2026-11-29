@@ -24,7 +24,9 @@ p = scatter(k, residual_CG,
     title="Residual norms",
     xlabel=L"iteration $p$",
     ylabel=L"\Vert Ax - b \Vert_2",
-    legend=:bottomleft)
+    legend=:bottomleft,
+    xlims=(0, 30),
+    ylims=(1e-17, 1e3))
 
 
 # Generalized Minimum Residual method - GMRES

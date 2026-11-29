@@ -36,6 +36,11 @@ function CGNE(A, b, N)
     return x_vec, time_vec
 end
 
+# Warm up since julia compiles functions every run
+CGNE(A, b, 3)
+GMRES_timed(A, b, 3, double_GS_MV)
+
+
 N = 80 # number of iterations
 
 x_CGNE, time_CGNE = CGNE(A, b, N)
@@ -72,8 +77,7 @@ t = plot(time_CGNE, residual_CGNE,
     label="CGN",
     color=:red,
     xlabel="CPU-time (seconds)",
-    ylabel=L"\Vert Ax - b \Vert_2",
-    xlims=(0, 1))
+    ylabel=L"\Vert Ax - b \Vert_2")
 
 plot!(t, time_GMRES, residual_GMRES,
     label="GMRES",
